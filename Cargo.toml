@@ -1,0 +1,10 @@
+[package]
+name = "refdrop"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-server encrypted config dead-drop & P2P rendezvous piggybacking on rotating orphan Git refs and erasure-coded RFC 1035 DNS TXT packets."
+license = "MIT"
+repository = "https://github.com/krishivmshah-source/refdrop"
+
+[dependencies]
+# 2D XOR Peeling Erasure Coder, and RFC 1035 DNS Wire Parser built from first principles.
