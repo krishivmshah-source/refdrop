@@ -1,0 +1,17 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run NIST SHA-256, ChaCha20-HMAC & RFC 1035 DNS tests
+        run: cargo test --release
+      - name: Run Dead-Drop & 8,000-trial Monte Carlo Packet-Loss Benchmark
+        run: cargo run --release -- all
